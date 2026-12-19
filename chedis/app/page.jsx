@@ -139,12 +139,14 @@ export default async function Home() {
             <div className="photo wide">[묘니쌤 사진]</div>
           </div>
           <div className="cards">
-            <div className="card"><p><T>경력 OO년 · 현장 수업 경험</T></p></div>
+            <div className="card"><p>체형 디자이너 경력 8년</p></div>
             <div className="card"><p>부산 서면 1:1 체형교정 스튜디오 운영</p></div>
             <div className="card"><p>유튜브 · 온라인 클래스 &lsquo;묘니온클&rsquo; 운영</p></div>
           </div>
-          <p className="hl-block" style={{ fontWeight: 400 }}>
-            <T>체디스를 만든 이유 한 문장</T>
+          <p className="hl-block">
+            회원이 원하는 몸의 변화를 정확히 만들어 주는 강사,
+            <br />
+            제가 걸어온 방법 그대로 전하고 싶었습니다.
           </p>
         </div>
       </section>
