@@ -5,12 +5,12 @@ import { getPhase } from '../lib/phase';
 import { EARLYBIRD_FORM_URL, CAPACITY } from '../lib/info';
 
 // 날짜에 따라 바뀌는 버튼. 서버가 아니라 방문자 화면에서 날짜를 계산합니다.
-function usePhase() {
+function usePhase(full) {
   const [phase, setPhase] = useState(null);
   useEffect(() => {
     const date = new URLSearchParams(window.location.search).get('date');
-    setPhase(getPhase({ date }));
-  }, []);
+    setPhase(getPhase({ date, full }));
+  }, [full]);
   return phase;
 }
 
@@ -38,8 +38,8 @@ const CONTENT = {
   },
 };
 
-export default function Cta({ showNote = true, showSeats = false, compact = false }) {
-  const phase = usePhase();
+export default function Cta({ showNote = true, showSeats = false, compact = false, seatsLeft = null }) {
+  const phase = usePhase(seatsLeft === 0);
   if (!phase) return <div className="cta-placeholder" aria-hidden="true" />;
   const c = CONTENT[phase];
 
@@ -62,7 +62,7 @@ export default function Cta({ showNote = true, showSeats = false, compact = fals
       {button}
       {showSeats && phase !== 'before' && (
         <p className="seats">
-          남은 자리 <strong>[{CAPACITY}]</strong> / {CAPACITY}
+          남은 자리 <strong>{seatsLeft ?? CAPACITY}</strong> / {CAPACITY}
         </p>
       )}
       {showNote && <p className="cta-note">{c.note}</p>}

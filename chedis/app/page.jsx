@@ -1,6 +1,10 @@
 import Cta from './Cta';
 import Footer from './Footer';
 import { COHORT_ROWS, PRICE, manwon } from '../lib/info';
+import { seatsLeft as getSeatsLeft } from '../lib/register';
+
+// 남은 자리를 들어올 때마다 새로 확인합니다.
+export const dynamic = 'force-dynamic';
 
 // [대괄호] = 아직 확인되지 않은 내용. 묘니쌤 확인 후 채웁니다.
 const T = ({ children }) => <span className="todo">[{children}]</span>;
@@ -28,7 +32,14 @@ function Todoify({ text }) {
   );
 }
 
-export default function Home() {
+export default async function Home() {
+  let seatsLeft = null;
+  try {
+    seatsLeft = await getSeatsLeft();
+  } catch (e) {
+    console.error(e);
+  }
+
   return (
     <main>
       {/* 1. 첫 화면 */}
@@ -41,7 +52,7 @@ export default function Home() {
             몸은 그대로인가요?
           </h1>
           <p className="lead">회원의 체형을 실제로 바꾸는 강사가 되는 4주</p>
-          <Cta />
+          <Cta seatsLeft={seatsLeft} />
         </div>
       </section>
 
@@ -238,7 +249,7 @@ export default function Home() {
             <br />
             1기 10명과 시작합니다.
           </h2>
-          <Cta showSeats />
+          <Cta showSeats seatsLeft={seatsLeft} />
         </div>
       </section>
 
@@ -246,7 +257,7 @@ export default function Home() {
 
       {/* 휴대폰 아래 고정 버튼 */}
       <div className="sticky">
-        <Cta compact showNote={false} />
+        <Cta compact showNote={false} seatsLeft={seatsLeft} />
       </div>
     </main>
   );

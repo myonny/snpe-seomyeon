@@ -221,3 +221,37 @@ th { font-weight: 700; }
   .sec { padding: 104px 24px; }
   .row { grid-template-columns: 130px 1fr; }
 }
+
+/* 등록 화면 */
+.reg h2 { font-size: 21px; margin: 32px 0 12px; }
+.reg label { display: block; font-size: 15px; margin-bottom: 14px; }
+.reg input:not([type='checkbox']), .reg select {
+  display: block; width: 100%; margin-top: 6px;
+  font: inherit; font-size: 17px; color: var(--green);
+  padding: 13px 14px; border: 1px solid rgba(33, 61, 48, 0.25); border-radius: 10px; background: #fff;
+}
+.reg .check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
+.reg .check input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--green); flex: none; }
+.reg button.btn { border: 0; cursor: pointer; font-family: inherit; }
+.reg button.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.light-box { box-shadow: 0 4px 18px rgba(33, 61, 48, 0.08); }
+.test-banner { background: var(--sky); color: var(--green); border-radius: 8px; padding: 8px 12px; font-size: 14px; }
+.error { color: #b3261e; font-size: 15px; }
+.done-box { background: #fff; border-radius: 16px; padding: 22px; margin: 20px 0; box-shadow: 0 4px 18px rgba(33, 61, 48, 0.08); }
+.done-box .row { grid-template-columns: 80px 1fr; }
+
+/* 관리자 */
+.admin { background: var(--offwhite); color: var(--green); min-height: 100svh; padding: 28px 16px 60px; }
+.admin .in { max-width: 1100px; margin: 0 auto; }
+.admin h1 { font-size: 24px; margin-bottom: 18px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 20px; }
+.stat { background: #fff; border-radius: 12px; padding: 14px 16px; }
+.stat b { display: block; font-size: 26px; }
+.admin table { min-width: 860px; background: #fff; border-radius: 12px; }
+.badge { display: inline-block; white-space: nowrap; padding: 2px 8px; border-radius: 99px; font-size: 12px; font-weight: 700; }
+.badge.paid { background: var(--green); color: #fff; }
+.badge.pending { background: #eee; }
+.badge.failed, .badge.canceled { background: #f6d5cf; }
+.admin form.inline { display: inline; }
+.admin .tools { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.btn-sm { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 99px; border: 1px solid var(--green); background: #fff; color: var(--green); text-decoration: none; cursor: pointer; }
