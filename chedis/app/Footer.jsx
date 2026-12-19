@@ -16,7 +16,7 @@ export default function Footer() {
             <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">인스타그램 @chedis_academy</a>
           </nav>
           <p>상호 체디스(CHEDIS) · 대표 이미연</p>
-          <p>사업자등록번호 838-10-01382 · 통신판매업 신고 <T>신고번호</T></p>
+          <p>사업자등록번호 838-10-01382 · 통신판매업 신고 2026-부산진-0615</p>
           <p>주소 부산광역시 부산진구 가야대로 450, 103동 34층 1호 · 문의 <a href={`tel:${CONTACT_PHONE.replace(/-/g, '')}`}>{CONTACT_PHONE}</a></p>
         </div>
       </footer>
